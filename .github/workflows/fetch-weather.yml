@@ -1,0 +1,46 @@
+name: 抓取浙江天气数据（每天）
+
+on:
+  schedule:
+    # 每 24 小时执行一次：UTC 00:00 = 北京时间 08:00
+    - cron: '0 0 * * *'
+  workflow_dispatch:  # 支持在 Actions 页面手动触发
+
+permissions:
+  contents: write    # 需要将抓取结果提交回仓库
+
+concurrency:
+  group: weather-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 抓取天气数据
+        env:
+          PROVIDER: ${{ vars.PROVIDER || 'open-meteo' }}
+          QWEATHER_KEY: ${{ secrets.QWEATHER_KEY }}
+        run: python scripts/fetch_weather.py
+
+      - name: 提交数据变更
+        run: |
+          git config user.name "weather-bot"
+          git config user.email "weather-bot@users.noreply.github.com"
+          git add data/weather.json
+          if git diff --cached --quiet; then
+            echo "数据无变化，跳过提交"
+          else
+            git commit -m "chore: 更新天气数据 $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi

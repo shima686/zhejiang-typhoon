@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浙江台风网 - 浙江省台风信息服务平台</title>
+<script type="text/javascript">
+  // 本地预览时由 WorkBuddy 注入地图代理；线上环境不加载该配置
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+    window._TMapSecurityConfig = {
+      serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
+    };
+  }
+</script>
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+<style>
+  :root{
+    --nav-a:#0e7490; --nav-b:#0c4a6e;
+    --accent:#0891b2; --accent-d:#0e7490; --accent-l:#e0f2fe;
+    --bg:#eef2f7; --card:#ffffff; --surface:#f6f9fc;
+    --text:#1f2937; --muted:#6b7c93; --line:#dde5ef;
+    --status-bg:#e0f2fe; --status-bd:#bae6fd; --status-tx:#075985;
+    --err-bg:#fee2e2; --err-bd:#fecaca; --err-tx:#991b1b;
+    --alert-bg:#fff7ed; --alert-bd:#fed7aa; --alert-tx:#9a3412; --alert-edge:#f97316;
+    --shadow:0 1px 3px rgba(15,42,80,.06);
+  }
+  body[data-theme="night"]{
+    --nav-a:#1e293b; --nav-b:#0f172a; --accent:#818cf8; --accent-d:#a5b4fc; --accent-l:#312e81;
+    --bg:#0f172a; --card:#1e293b; --surface:#162032; --text:#e2e8f0; --muted:#94a3b8; --line:#334155;
+    --status-bg:#1e293b; --status-bd:#334155; --status-tx:#a5b4fc;
+    --err-bg:#450a0a; --err-bd:#7f1d1d; --err-tx:#fca5a5;
+    --alert-bg:#450a0a; --alert-bd:#7f1d1d; --alert-tx:#fca5a5; --alert-edge:#ef4444;
+    --shadow:0 1px 3px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.55;padding-bottom:28px;transition:background .3s,color .3s}
+
+  .site-header{background:#fff;border-bottom:1px solid var(--line)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+  .masthead{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:11px;flex:none}
+  .brand-mark{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#0369a1);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #e0f2fe}
+  .brand-mark svg{width:26px;height:26px}
+  .brand h1{font-size:24px;font-weight:700;color:var(--accent-d);letter-spacing:1px;line-height:1.15}
+  .brand p{font-size:11px;color:var(--muted);letter-spacing:2px}
+  .mast-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+  .date-line{font-size:12px;color:var(--muted)}
+  .date-line b{color:var(--text);font-weight:600}
+  .date-line .sp{margin:0 8px;color:#cbd5e1}
+  .theme-switch{display:flex;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:2px}
+  .theme-switch button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:4px 9px;border-radius:3px;cursor:pointer;font-family:inherit}
+  .theme-switch button:hover{background:var(--accent-l);color:var(--accent-d)}
+  .theme-switch button.active{background:var(--accent);color:#fff;font-weight:600}
+
+  .main-nav{background:linear-gradient(90deg,var(--nav-a),var(--nav-b));color:#fff}
+  .nav-inner{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .nav-links{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+  .nav-links a{color:rgba(255,255,255,.86);text-decoration:none;font-size:13px;padding:12px 13px;display:block}
+  .nav-links a:hover,.nav-links a.on{background:rgba(0,0,0,.16);color:#fff;font-weight:600}
+  .nav-tools{display:flex;align-items:center;gap:7px;padding:6px 0}
+  .nav-tools select,.nav-tools button{height:30px;border:1px solid rgba(255,255,255,.35);border-radius:3px;padding:0 9px;font-size:12px;font-family:inherit;outline:none;background:rgba(255,255,255,.12);color:#fff}
+  .nav-tools select{min-width:150px;cursor:pointer}
+  .nav-tools select option{color:#1f2937}
+  .nav-tools button{background:#fff;color:var(--nav-b);font-weight:600;cursor:pointer}
+
+  .status-bar{margin:12px 0 0;padding:8px 12px;background:var(--status-bg);border:1px solid var(--status-bd);border-radius:3px;color:var(--status-tx);font-size:12px}
+  .status-bar .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px}
+  .status-bar.is-error{background:var(--err-bg);border-color:var(--err-bd);color:var(--err-tx)}
+  .alert-bar{margin:10px 0 0;padding:9px 13px;background:var(--alert-bg);border:1px solid var(--alert-bd);border-left:4px solid var(--alert-edge);border-radius:3px;color:var(--alert-tx);font-size:12px;display:none}
+
+  .content-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-top:14px;align-items:start}
+  .main-col,.side-col{min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow);transition:background .3s,border-color .3s}
+  .card h2{font-size:15px;font-weight:700;line-height:1.2;margin-bottom:12px;padding-left:9px;border-left:3px solid var(--accent);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .card h2 .sub{font-size:11px;color:var(--muted);font-weight:400}
+
+  /* 台风实况主卡 */
+  .ty-main{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .ty-icon{width:96px;height:96px;flex:none}
+  .ty-info{min-width:200px}
+  .ty-title{font-size:13px;color:var(--muted)}
+  .ty-title b{font-size:20px;color:var(--accent-d);margin-right:6px}
+  .ty-level{display:inline-block;padding:3px 12px;border-radius:20px;color:#fff;font-size:12px;font-weight:600;margin-top:7px}
+  .ty-sub{font-size:12px;color:var(--muted);margin-top:6px}
+  .ty-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1;min-width:280px}
+  .metric{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:9px 11px}
+  .metric .k{font-size:11px;color:var(--muted)}
+  .metric .v{font-size:17px;font-weight:600;margin-top:2px}
+  .metric .v small{font-size:11px;font-weight:400;color:var(--muted)}
+
+  /* 台风列表 */
+  .ty-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .ty-item{display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--surface);border:1px solid var(--line);border-radius:3px;cursor:pointer;transition:border-color .2s,background .2s}
+  .ty-item:hover{border-color:var(--accent);background:var(--accent-l)}
+  .ty-item.on{border-color:var(--accent);background:var(--accent-l);box-shadow:inset 3px 0 0 var(--accent)}
+  .ty-badge{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700}
+  .ty-meta{min-width:0;flex:1}
+  .ty-meta b{font-size:13px;display:block}
+  .ty-meta span{font-size:11px;color:var(--muted)}
+  .ty-tag{font-size:10px;padding:2px 7px;border-radius:10px;background:#dcfce7;color:#166534;flex:none}
+  .ty-tag.stop{background:#f1f5f9;color:#64748b}
+
+  /* 地图 */
+  #map{width:100%;height:420px;border-radius:3px;background:var(--surface)}
+  .map-note{font-size:11px;color:var(--muted);margin-top:8px}
+  .legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:4px;border-radius:2px}
+
+  /* 路径点表格 */
+  .track-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+  .track-table th,.track-table td{padding:6px 8px;text-align:left;border-bottom:1px dashed var(--line)}
+  .track-table th{color:var(--muted);font-weight:600;background:var(--surface)}
+  .track-table tr:last-child td{border-bottom:none}
+  .lv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+
+  /* 城市天气 */
+  .city-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .city-card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:9px 10px;cursor:pointer;transition:border-color .2s}
+  .city-card:hover{border-color:var(--accent)}
+  .city-card.on{border-color:var(--accent);background:var(--accent-l)}
+  .city-card .cn{font-size:12px;font-weight:600;color:var(--accent-d)}
+  .city-card .ct{font-size:22px;font-weight:300;margin:2px 0}
+  .city-card .cc{font-size:11px;color:var(--muted)}
+  .city-card .ca{font-size:10px;color:var(--muted);margin-top:3px}
+
+  /* 新闻 */
+  .news-list{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  .news-item{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12px;min-width:0}
+  .news-item .bullet{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none;transform:translateY(-2px)}
+  .news-item a{color:var(--text);text-decoration:none;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .news-item a:hover{color:var(--accent);text-decoration:underline}
+  .news-item .date{color:var(--muted);font-size:11px;flex:none}
+  .news-foot{font-size:11px;color:var(--muted);margin-top:10px;text-align:right}
+
+  /* 侧栏 */
+  .side-card{padding:14px}
+  .side-title{font-size:14px;font-weight:600;color:var(--accent-d);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .side-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12px}
+  .side-row:last-child{border-bottom:none}
+  .side-row span{color:var(--muted)}
+  .side-row b{font-weight:600}
+  .tip-box{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:10px 11px;font-size:11px;color:var(--muted);line-height:1.75;margin-top:10px}
+  .tip-box b{color:var(--text)}
+  .lv-scale{margin-top:8px}
+  .lv-scale div{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:11px}
+  .lv-scale i{width:9px;height:9px;border-radius:50%;flex:none}
+  footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px;line-height:1.9}
+  @media(max-width:900px){
+    .content-grid{grid-template-columns:1fr}
+    .side-col{order:-1}
+    .masthead{height:auto;padding:12px 0;flex-wrap:wrap}
+    .mast-meta{justify-content:flex-start}
+    .ty-metrics{grid-template-columns:repeat(2,1fr)}
+    .city-grid{grid-template-columns:repeat(2,1fr)}
+    .ty-list,.news-list{grid-template-columns:1fr}
+    #map{height:320px}
+  }
+</style>
+</head>
+<body data-theme="light">
+<header class="site-header">
+  <div class="wrap masthead">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 48 48"><path d="M24 6c-7 0-12 5-12 11 0 4 2 7 5 9-1 3 0 6 2 8 1-4 3-6 5-7 2 1 4 3 5 7 2-2 3-5 2-8 3-2 5-5 5-9 0-6-5-11-12-11z" fill="#fff"/><circle cx="24" cy="17" r="3" fill="#0369a1"/></svg>
+      </div>
+      <div>
+        <h1>浙江台风网</h1>
+        <p>浙江省台风信息服务平台</p>
+      </div>
+    </div>
+    <div class="mast-meta">
+      <div class="date-line"><b id="todayDate">—</b><span class="sp">|</span>浙江省 · 台风监测</div>
+      <div class="theme-switch" id="themeSwitch" role="group" aria-label="主题切换">
+        <button type="button" data-t="light" class="active">日间</button>
+        <button type="button" data-t="night">夜间</button>
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="wrap nav-inner">
+      <div class="nav-links">
+        <a href="#top" class="on">台风首页</a>
+        <a href="#track">实时路径</a>
+        <a href="#typhoons">台风列表</a>
+        <a href="#cities">浙江天气</a>
+        <a href="#news">台风新闻</a>
+      </div>
+      <div class="nav-tools">
+        <select id="typhoonSelect" aria-label="选择台风"></select>
+        <button id="refresh" type="button">刷新</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="wrap" id="top">
+  <div class="status-bar" id="statusBar"><span><span class="dot"></span>数据加载中…</span></div>
+  <div class="alert-bar" id="alertBar"></div>
+
+  <div class="content-grid">
+    <div class="main-col">
+      <!-- 台风实况 -->
+      <section class="card" id="now">
+        <h2>台风实况 <span class="sub" id="nowSub">—</span></h2>
+        <div class="ty-main">
+          <div class="ty-icon" id="tyIcon"></div>
+          <div class="ty-info" id="tyInfo"></div>
+          <div class="ty-metrics" id="tyMetrics"></div>
+        </div>
+      </section>
+
+      <!-- 路径地图 -->
+      <section class="card" id="track">
+        <h2>台风路径 <span class="sub">中央气象台 · 历史实况与预报路径</span></h2>
+        <div id="map"></div>
+        <div class="legend">
+          <span><i style="background:#f59e0b"></i>历史路径</span>
+          <span><i style="background:#ef4444"></i>预报路径</span>
+          <span><i style="background:#3b82f6"></i>当前位置</span>
+        </div>
+        <p class="map-note">底图：腾讯地图（合规数据源，GCJ-02）｜路径数据：中央气象台台风网｜预报路径仅供参考，不作为防灾决策依据</p>
+      </section>
+
+      <!-- 台风列表 -->
+      <section class="card" id="typhoons">
+        <h2>台风列表 <span class="sub" id="tyListSub">—</span></h2>
+        <div class="ty-list" id="tyList"></div>
+      </section>
+
+      <!-- 路径详情表 -->
+      <section class="card">
+        <h2>路径详情 <span class="sub">最近 8 个观测点</span></h2>
+        <table class="track-table">
+          <thead><tr><th>时间</th><th>位置</th><th>强度</th><th>气压</th><th>风速</th><th>移动</th></tr></thead>
+          <tbody id="trackBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 浙江天气 -->
+      <section class="card" id="cities">
+        <h2>浙江 11 市天气 <span class="sub">点击城市查看实况</span></h2>
+        <div class="city-grid" id="cityGrid"></div>
+      </section>
+
+      <!-- 新闻 -->
+      <section class="card" id="news">
+        <h2>台风新闻 <span class="sub">来源：中国天气网</span></h2>
+        <div class="news-list" id="newsList"></div>
+        <div class="news-foot" id="newsFoot"></div>
+      </section>
+    </div>
+
+    <aside class="side-col">
+      <section class="card side-card">
+        <div class="side-title" id="sideTitle">台风信息</div>
+        <div id="sideInfo"></div>
+        <div class="tip-box">
+          <b>温馨提示</b><br>
+          台风路径与强度预报存在不确定性，请以中央气象台和当地气象部门发布的最新预警为准，合理安排出行与防灾准备。
+        </div>
+      </section>
+
+      <section class="card side-card">
+        <div class="side-title">台风等级对照</div>
+        <div class="lv-scale">
+          <div><i style="background:#60a5fa"></i>热带低压 TD · 10.8–17.1 m/s</div>
+          <div><i style="background:#34d399"></i>热带风暴 TS · 17.2–24.4 m/s</div>
+          <div><i style="background:#fbbf24"></i>强热带风暴 STS · 24.5–32.6 m/s</div>
+          <div><i style="background:#fb923c"></i>台风 TY · 32.7–41.4 m/s</div>
+          <div><i style="background:#f87171"></i>强台风 STY · 41.5–50.9 m/s</div>
+          <div><i style="background:#dc2626"></i>超强台风 SuperTY · ≥51.0 m/s</div>
+        </div>
+      </section>
+
+      <section class="card side-card">
+        <div class="side-title">关于本站</div>
+        <div class="tip-box" style="margin-top:0">
+          本页面为浙江省台风信息展示站，数据来自中央气象台台风网与 Open-Meteo，每小时自动更新。天气新闻引用中国天气网标题与链接（不转载正文）。<br><br>
+          本站仅作信息展示与学习用途，<b>不作为防灾减灾决策依据</b>。
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    浙江台风网 · 浙江省台风信息服务平台<br>
+    数据来源：中央气象台台风网 / Open-Meteo / 中国天气网　｜　地图：腾讯地图（GCJ-02 合规底图）
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var OWNER="shima686", REPO="zhejiang-typhoon", BRANCH="main";
+  var TY_URL="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/data/typhoon.json";
+  var TY_CDN="https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+BRANCH+"/data/typhoon.json";
+  var WX_URL="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/data/weather.json";
+  var WX_CDN="https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+BRANCH+"/data/weather.json";
+  var TY=null, WX=null, current=0, map=null, layers=[];
+
+  var LV={
+    TD:{c:"#60a5fa",t:"热带低压"}, TS:{c:"#34d399",t:"热带风暴"},
+    STS:{c:"#fbbf24",t:"强热带风暴"}, TY:{c:"#fb923c",t:"台风"},
+    STY:{c:"#f87171",t:"强台风"}, SuperTY:{c:"#dc2626",t:"超强台风"}
+  };
+  function lvInfo(k){return LV[k]||{c:"#94a3b8",t:k||"未知"};}
+
+  function el(id){return document.getElementById(id);}
+  function fetchJson(url){
+    return fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
+    });
+  }
+  function fallback(primary,secondary,local,validate){
+    return fetchJson(primary).then(function(j){
+      if(!validate(j))throw new Error("invalid");return j;
+    }).catch(function(){return fetchJson(secondary).then(function(j){
+      if(!validate(j))throw new Error("invalid");return j;
+    }).catch(function(){return fetchJson(local).then(function(j){
+      if(!validate(j))throw new Error("invalid");return j;
+    });});});
+  }
+
+  function setStatus(text,isError){
+    var b=el("statusBar"); b.className="status-bar"+(isError?" is-error":"");
+    b.innerHTML="<span><span class='dot'></span>"+text+"</span>";
+  }
+
+  function tyIcon(level,size){
+    var info=lvInfo(level), s=size||96, c=info.c;
+    return '<svg viewBox="0 0 100 100" width="'+s+'" height="'+s+'">'+
+      '<circle cx="50" cy="50" r="46" fill="'+c+'" opacity="0.12"/>'+
+      '<g fill="'+c+'"><path d="M50 8c-13 0-23 9-23 20 0 7 3 13 9 17-2 5-1 10 3 14 2-7 5-10 9-12 4 2 7 5 9 12 4-4 5-9 3-14 6-4 9-10 9-17 0-11-10-20-23-20z"/>'+
+      '<circle cx="50" cy="28" r="5" fill="#fff"/></g></svg>';
+  }
+
+  function renderNow(){
+    var t=TY.typhoons[current]; if(!t)return;
+    var info=lvInfo(t.level);
+    el("nowSub").textContent=t.no+" 号 · "+(t.active?"活跃中":"已停编");
+    el("tyIcon").innerHTML=tyIcon(t.level,96);
+    el("tyInfo").innerHTML=
+      '<div class="ty-title"><b>'+t.no+' '+t.name+'</b>'+t.name_en+'</div>'+
+      '<div class="ty-level" style="background:'+info.c+'">'+t.level_cn+'</div>'+
+      '<div class="ty-sub">中心位置 '+t.lat.toFixed(1)+'°N, '+t.lng.toFixed(1)+'°E<br>最新观测 '+t.last_time+'</div>';
+    el("tyMetrics").innerHTML=
+      metric("中心气压",t.pressure,"hPa")+
+      metric("最大风速",t.wind,"m/s")+
+      metric("移动方向",t.move_dir||"—","")+
+      metric("移动速度",t.move_speed,"km/h");
+
+    el("sideTitle").textContent=t.no+" "+t.name+" · 台风信息";
+    el("sideInfo").innerHTML=
+      row("中文名",t.name)+row("英文名",t.name_en)+row("编号",t.no)+
+      row("当前强度",t.level_cn)+row("中心气压",t.pressure+" hPa")+
+      row("最大风速",t.wind+" m/s")+row("移动",(t.move_dir||"—")+" "+(t.move_speed||0)+" km/h")+
+      row("观测时间",t.last_time)+row("状态",t.active?"活跃":"停编")+
+      (t.desc?'<div class="side-row" style="display:block"><span>名称含义</span><div style="font-size:11px;margin-top:3px">'+t.desc+'</div></div>':'');
+
+    var alert=el("alertBar");
+    if(t.active){
+      alert.style.display="block";
+      alert.innerHTML="<b>台风活跃提示：</b>"+t.no+" 号台风「"+t.name+"」当前为"+t.level_cn+"，请关注中央气象台与当地气象部门发布的最新预警信息。";
+    }else{
+      alert.style.display="none";
+    }
+  }
+  function metric(k,v,u){return '<div class="metric"><div class="k">'+k+'</div><div class="v">'+v+(u?' <small>'+u+'</small>':'')+'</div></div>';}
+  function row(k,v){return '<div class="side-row"><span>'+k+'</span><b>'+v+'</b></div>';}
+
+  function renderTyList(){
+    var box=el("tyList");
+    box.innerHTML=TY.typhoons.map(function(t,i){
+      var info=lvInfo(t.level);
+      return '<div class="ty-item'+(i===current?' on':'')+'" data-i="'+i+'">'+
+        '<div class="ty-badge" style="background:'+info.c+'">'+t.no.slice(-2)+'</div>'+
+        '<div class="ty-meta"><b>'+t.name+'</b><span>'+t.name_en+' · '+t.level_cn+'</span></div>'+
+        '<span class="ty-tag'+(t.active?'':' stop')+'">'+(t.active?'活跃':'停编')+'</span></div>';
+    }).join("");
+    box.querySelectorAll(".ty-item").forEach(function(n){
+      n.addEventListener("click",function(){current=parseInt(n.getAttribute("data-i"),10);renderAll();});
+    });
+    el("tyListSub").textContent="共 "+(TY.typhoons.length)+" 个 · "+(TY.has_active?TY.active_count+" 个活跃":"当前无活跃台风");
+
+    var sel=el("typhoonSelect");
+    sel.innerHTML=TY.typhoons.map(function(t,i){
+      return '<option value="'+i+'"'+(i===current?' selected':'')+'>'+t.no+' '+t.name+'（'+t.level_cn+'）</option>';
+    }).join("");
+    sel.onchange=function(){current=parseInt(sel.value,10);renderAll();};
+  }
+
+  function renderTrackTable(){
+    var t=TY.typhoons[current];
+    var pts=(t.points||[]).slice(-8).reverse();
+    el("trackBody").innerHTML=pts.map(function(p){
+      var info=lvInfo(p.level);
+      return '<tr><td>'+p.time+'</td><td>'+p.lat.toFixed(1)+'°N '+p.lng.toFixed(1)+'°E</td>'+
+        '<td><span class="lv-dot" style="background:'+info.c+'"></span>'+info.t+'</td>'+
+        '<td>'+p.pressure+' hPa</td><td>'+p.wind+' m/s</td><td>'+(p.move_dir||"—")+" "+(p.move_speed||0)+' km/h</td></tr>';
+    }).join("");
+  }
+
+  function renderCities(){
+    if(!WX||!WX.districts)return;
+    el("cityGrid").innerHTML=WX.districts.map(function(c,i){
+      return '<div class="city-card'+(i===0?' on':'')+'" data-i="'+i+'">'+
+        '<div class="cn">'+c.name+'</div><div class="ct">'+c.now.temp+'°</div>'+
+        '<div class="cc">'+c.now.condition+'</div><div class="ca">AQI '+c.air.aqi+'</div></div>';
+    }).join("");
+    var box=el("cityGrid");
+    box.querySelectorAll(".city-card").forEach(function(n){
+      n.addEventListener("click",function(){
+        box.querySelectorAll(".city-card").forEach(function(x){x.classList.remove("on");});
+        n.classList.add("on");
+      });
+    });
+  }
+
+  function renderNews(){
+    if(!WX||!WX.news||!WX.news.length){
+      el("newsList").innerHTML='<div style="color:var(--muted);font-size:12px">暂无新闻数据</div>';return;
+    }
+    var news=WX.news.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");});
+    el("newsList").innerHTML=news.map(function(n){
+      return '<div class="news-item"><span class="bullet"></span><a href="'+n.url+'" target="_blank" rel="noopener">'+n.title+'</a><span class="date">'+n.date+'</span></div>';
+    }).join("");
+    el("newsFoot").textContent="共 "+news.length+" 条 · 来源：中国天气网（仅引用标题与链接）";
+  }
+
+  function renderMap(){
+    try{
+      if(typeof TMap==="undefined"){
+        el("map").innerHTML='<div style="padding:36px;text-align:center;color:#64748b">地图组件未能加载（可能因网络环境限制），路径数据仍可在下方表格查看。</div>';
+        return;
+      }
+    var t=TY.typhoons[current];
+    if(!t)return;
+    if(!map){
+      map=new TMap.Map("map",{zoom:5,center:new TMap.LatLng(22,128)});
+    }
+    // 清理旧图层
+    layers.forEach(function(l){try{l.setMap(null);}catch(e){}}); layers=[];
+
+    var pts=t.points||[];
+    if(!pts.length)return;
+
+    // 历史路径
+    var hist=pts.map(function(p){return new TMap.LatLng(p.lat,p.lng);});
+    if(hist.length>1){
+      layers.push(new TMap.MultiPolyline({map:map,
+        styles:{hist:new TMap.PolylineStyle({color:"#f59e0b",width:4,lineCap:"round",borderWidth:1,borderColor:"#d97706"})},
+        geometries:[{id:"hist",styleId:"hist",paths:hist}]}));
+    }
+    // 预报路径（虚线）
+    var fc=t.forecast||[];
+    if(fc.length){
+      var last=pts[pts.length-1];
+      var fpath=[new TMap.LatLng(last.lat,last.lng)].concat(fc.map(function(f){return new TMap.LatLng(f.lat,f.lng);}));
+      layers.push(new TMap.MultiPolyline({map:map,
+        styles:{fc:new TMap.PolylineStyle({color:"#ef4444",width:3,lineCap:"round",dashArray:[8,6]})},
+        geometries:[{id:"fc",styleId:"fc",paths:fpath}]}));
+      // 预报点
+      var fgeos=fc.map(function(f,i){return {id:"f"+i,styleId:"fc",position:new TMap.LatLng(f.lat,f.lng)};});
+      layers.push(new TMap.MultiMarker({map:map,
+        styles:{fc:new TMap.MarkerStyle({width:14,height:14,anchor:{x:7,y:7},src:dotIcon("#ef4444")})},
+        geometries:fgeos}));
+    }
+    // 历史观测点（小圆点）
+    var hgeos=pts.map(function(p,i){return {id:"h"+i,styleId:"h",position:new TMap.LatLng(p.lat,p.lng)};});
+    var styles={h:new TMap.MarkerStyle({width:8,height:8,anchor:{x:4,y:4},src:dotIcon(lvInfo(t.level).c)})};
+    // 当前位置（大图标）
+    var lastPt=pts[pts.length-1];
+    styles.cur=new TMap.MarkerStyle({width:32,height:32,anchor:{x:16,y:16},src:tyIconData(t.level)});
+    hgeos[hgeos.length-1].styleId="cur";
+    layers.push(new TMap.MultiMarker({map:map,styles:styles,geometries:hgeos}));
+
+    // 视野自适应到路径
+    var lats=pts.map(function(p){return p.lat;}).concat(fc.map(function(f){return f.lat;}));
+    var lngs=pts.map(function(p){return p.lng;}).concat(fc.map(function(f){return f.lng;}));
+    if(lats.length){
+      var sw=new TMap.LatLng(Math.min.apply(null,lats),Math.min.apply(null,lngs));
+      var ne=new TMap.LatLng(Math.max.apply(null,lats),Math.max.apply(null,lngs));
+      try{map.fitBounds(new TMap.LatLngBounds(sw,ne),{padding:{top:40,bottom:40,left:40,right:40}});}catch(e){}
+    }
+    }catch(err){
+      el("map").innerHTML='<div style="padding:36px;text-align:center;color:#64748b">地图路径绘制失败：'+err.message+'<br>路径数据仍可在下方表格查看。</div>';
+    }
+  }
+  function dotIcon(color){
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="'+color+'" stroke="#fff" stroke-width="2"/></svg>';
+    return "data:image/svg+xml,"+encodeURIComponent(svg);
+  }
+  function tyIconData(level){
+    var c=lvInfo(level).c;
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="'+c+'" opacity="0.25"/><path d="M16 4c-5 0-9 3-9 8 0 3 1 5 3 7-1 2 0 4 1 5 1-3 2-4 4-5 1 1 2 2 3 5 1-1 2-3 1-5 2-2 3-4 3-7 0-5-4-8-9-8z" fill="'+c+'"/><circle cx="16" cy="11" r="2" fill="#fff"/></svg>';
+    return "data:image/svg+xml,"+encodeURIComponent(svg);
+  }
+
+  function renderAll(){renderNow();renderTyList();renderTrackTable();renderMap();}
+
+  function loadData(){
+    setStatus("数据加载中…",false);
+    Promise.all([
+      fallback(TY_URL,TY_CDN,"data/typhoon.json",function(j){return j&&j.typhoons&&j.typhoons.length;}),
+      fallback(WX_URL,WX_CDN,"data/weather.json",function(j){return j&&j.districts&&j.districts.length>=10;})
+    ]).then(function(res){
+      TY=res[0]; WX=res[1];
+      if(current>=TY.typhoons.length)current=0;
+      var age=Math.round((Date.now()-new Date(TY.updated_at.replace(" ","T")+"+08:00").getTime())/60000);
+      var stale=age>75?"（数据已超过 75 分钟未更新）":"";
+      setStatus("数据来源：中央气象台台风网 ｜ 更新："+TY.updated_at+" ｜ "+(TY.has_active?TY.active_count+" 个活跃台风":"当前无活跃台风，展示最近历史台风")+" ｜ 每小时自动刷新 "+stale,false);
+      renderAll(); renderCities(); renderNews();
+    }).catch(function(e){
+      setStatus("数据加载失败："+e.message+"。请通过本地服务器或线上站点访问（直接双击文件打开时浏览器会阻止读取本地 JSON）。",true);
+    });
+  }
+
+  // 主题切换
+  var theme=localStorage.getItem("zjty-theme")||"light";
+  document.body.setAttribute("data-theme",theme);
+  document.querySelectorAll("#themeSwitch button").forEach(function(b){
+    if(b.getAttribute("data-t")===theme)b.classList.add("active");else b.classList.remove("active");
+    b.addEventListener("click",function(){
+      theme=b.getAttribute("data-t");
+      document.body.setAttribute("data-theme",theme);
+      localStorage.setItem("zjty-theme",theme);
+      document.querySelectorAll("#themeSwitch button").forEach(function(x){x.classList.toggle("active",x===b);});
+      if(map)renderMap();
+    });
+  });
+  document.getElementById("todayDate").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+  document.getElementById("refresh").addEventListener("click",loadData);
+  setInterval(loadData,60*60*1000);
+  loadData();
+})();
+</script>
+</body>
+</html>
