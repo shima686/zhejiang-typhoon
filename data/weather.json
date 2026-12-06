@@ -1289,8 +1289,8 @@
       "source": "中国天气网"
     },
     {
-      "title": "北京丨今天将现明显雨雪过程 夜间有中雪",
-      "url": "http://news.weather.com.cn/2026/12/4885553.shtml",
+      "title": "北京丨未来三天以多云为主 气温持续下降",
+      "url": "http://news.weather.com.cn/2026/12/4886817.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1342,5 +1342,6 @@
       "date": "2026-11",
       "source": "中国天气网"
     }
-  ]
+  ],
+  "news_updated_at": "2026-12-07 07:43:23"
 }
