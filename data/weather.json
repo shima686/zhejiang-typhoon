@@ -1295,14 +1295,14 @@
       "source": "中国天气网"
     },
     {
-      "title": "河南丨有大范围雨雪 高海拔山区有冻雨或冰粒",
-      "url": "http://news.weather.com.cn/2026/12/4884517.shtml",
+      "title": "河南 | 大部迎降温降雪 郑州气温将连创新低",
+      "url": "http://news.weather.com.cn/2026/12/4887191.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
-      "title": "河北丨雨雪频繁 石家庄保定等局地明有暴雪",
-      "url": "http://news.weather.com.cn/2026/12/4884718.shtml",
+      "title": "陕西 | 雨雪降温持续 秦岭山区秦巴山区有暴雪",
+      "url": "http://news.weather.com.cn/2026/12/4887244.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1342,5 +1342,6 @@
       "date": "2026-12",
       "source": "中国天气网"
     }
-  ]
+  ],
+  "news_updated_at": "2026-12-07 12:08:25"
 }
