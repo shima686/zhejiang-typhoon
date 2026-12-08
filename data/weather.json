@@ -1295,14 +1295,20 @@
       "source": "中国天气网"
     },
     {
-      "title": "河南 | 大部迎降温降雪 郑州气温将连创新低",
-      "url": "http://news.weather.com.cn/2026/12/4887191.shtml",
+      "title": "福建 | 大部有雨局地或现大暴雨 气温持续下降",
+      "url": "http://news.weather.com.cn/2026/12/4888748.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
       "title": "陕西 | 雨雪降温持续 秦岭山区秦巴山区有暴雪",
       "url": "http://news.weather.com.cn/2026/12/4887244.shtml",
+      "date": "2026-12",
+      "source": "中国天气网"
+    },
+    {
+      "title": "气温起伏超25℃！全国乱穿衣大赛激烈角逐",
+      "url": "http://news.weather.com.cn/2026/12/4888436.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1319,13 +1325,13 @@
       "source": "中国天气网"
     },
     {
-      "title": "雨雪进程图看各地何时下雨何时转雪",
-      "url": "http://news.weather.com.cn/2026/12/4882797.shtml",
+      "title": "厄尔尼诺冲击菲律宾水稻产业 产量将下降",
+      "url": "http://news.weather.com.cn/2026/12/4888433.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
-      "title": "法国官方预测2026年是法国有记录来最热一年",
+      "title": "法国 | 官方预测2026年是法国有记录来最热一年",
       "url": "http://news.weather.com.cn/2026/12/4883389.shtml",
       "date": "2026-12",
       "source": "中国天气网"
@@ -1335,12 +1341,7 @@
       "url": "http://news.weather.com.cn/2026/12/4881520.shtml",
       "date": "2026-12",
       "source": "中国天气网"
-    },
-    {
-      "title": "南非 | 受厄尔尼诺与洪灾双重冲击 水果出口承压",
-      "url": "http://news.weather.com.cn/2026/11/4878650.shtml",
-      "date": "2026-11",
-      "source": "中国天气网"
     }
-  ]
+  ],
+  "news_updated_at": "2026-12-08 13:07:50"
 }
