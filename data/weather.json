@@ -1295,14 +1295,14 @@
       "source": "中国天气网"
     },
     {
-      "title": "福建 | 大部有雨局地或现大暴雨 气温持续下降",
-      "url": "http://news.weather.com.cn/2026/12/4888748.shtml",
+      "title": "河北 | 多地有小到中雪 雪后降温明显",
+      "url": "http://news.weather.com.cn/2026/12/4889509.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
-      "title": "广东 | 多地将现暴雨到大暴雨 大部地区迎降温",
-      "url": "http://news.weather.com.cn/2026/12/4889164.shtml",
+      "title": "海南 | 大部阴雨连连 局地有大雨伴强对流天气",
+      "url": "http://news.weather.com.cn/2026/12/4889604.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1342,5 +1342,6 @@
       "date": "2026-12",
       "source": "中国天气网"
     }
-  ]
+  ],
+  "news_updated_at": "2026-12-09 13:29:37"
 }
