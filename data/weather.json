@@ -1295,14 +1295,14 @@
       "source": "中国天气网"
     },
     {
-      "title": "安徽 | 今明天雨雪持续 今夜起降雪增强局地迎大暴雪",
-      "url": "http://news.weather.com.cn/2026/12/4894843.shtml",
+      "title": "安徽 | 降水过程将延续至16日凌晨 局地有大暴雪",
+      "url": "http://news.weather.com.cn/2026/12/4895866.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
-      "title": "河南 | 今明两天降雪持续 郑州最高气温或连创新低",
-      "url": "http://news.weather.com.cn/2026/12/4894763.shtml",
+      "title": "湖北 | 雨雪连连局地或现大暴雪 恩施等地有冻雨",
+      "url": "http://news.weather.com.cn/2026/12/4895659.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1342,5 +1342,6 @@
       "date": "2026-12",
       "source": "中国天气网"
     }
-  ]
+  ],
+  "news_updated_at": "2026-12-14 13:47:54"
 }
