@@ -1289,8 +1289,14 @@
       "source": "中国天气网"
     },
     {
-      "title": "北京 | 今夜起弱降雪过程来袭 后天大风来袭风寒明显",
-      "url": "http://news.weather.com.cn/2026/12/4896328.shtml",
+      "title": "湖北湖南等地日平均气温较历史同期偏低7℃以上",
+      "url": "http://news.weather.com.cn/2026/12/4897592.shtml",
+      "date": "2026-12",
+      "source": "中国天气网"
+    },
+    {
+      "title": "北京丨今天短时零星小雪来袭 明天晴朗回归北风较大",
+      "url": "http://news.weather.com.cn/2026/12/4897651.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1335,13 +1341,7 @@
       "url": "http://news.weather.com.cn/2026/12/4888433.shtml",
       "date": "2026-12",
       "source": "中国天气网"
-    },
-    {
-      "title": "法国 | 官方预测2026年是法国有记录来最热一年",
-      "url": "http://news.weather.com.cn/2026/12/4883389.shtml",
-      "date": "2026-12",
-      "source": "中国天气网"
     }
   ],
-  "news_updated_at": "2026-12-15 17:58:21"
+  "news_updated_at": "2026-12-16 07:15:15"
 }
