@@ -1271,15 +1271,15 @@
   ],
   "news": [
     {
-      "title": "解锁冬日限定浪漫！全国雾凇观赏地图出炉",
-      "url": "http://news.weather.com.cn/2026/12/4883916.shtml",
+      "title": "冬天的仪式感！全国堆雪人预报地图来了",
+      "url": "http://news.weather.com.cn/2026/12/4897372.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
-      "title": "雪假来啦！全国雪假亲子游地图出炉",
-      "url": "http://news.weather.com.cn/2026/11/4873856.shtml",
-      "date": "2026-11",
+      "title": "解锁冬日限定浪漫！全国雾凇观赏地图出炉",
+      "url": "http://news.weather.com.cn/2026/12/4883916.shtml",
+      "date": "2026-12",
       "source": "中国天气网"
     },
     {
@@ -1319,12 +1319,6 @@
       "source": "中国天气网"
     },
     {
-      "title": "全国冻手冻脚地图来了 看哪里将体验彻骨寒",
-      "url": "http://news.weather.com.cn/2026/12/4891243.shtml",
-      "date": "2026-12",
-      "source": "中国天气网"
-    },
-    {
       "title": "从罕见暖热到寒潮 为何气温大起大落？",
       "url": "http://news.weather.com.cn/2026/12/4890753.shtml",
       "date": "2026-12",
@@ -1341,7 +1335,13 @@
       "url": "http://news.weather.com.cn/2026/12/4888433.shtml",
       "date": "2026-12",
       "source": "中国天气网"
+    },
+    {
+      "title": "法国 | 官方预测2026年是法国有记录来最热一年",
+      "url": "http://news.weather.com.cn/2026/12/4883389.shtml",
+      "date": "2026-12",
+      "source": "中国天气网"
     }
   ],
-  "news_updated_at": "2026-12-15 15:52:33"
+  "news_updated_at": "2026-12-15 17:58:21"
 }
