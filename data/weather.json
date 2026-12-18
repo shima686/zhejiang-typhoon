@@ -1295,14 +1295,14 @@
       "source": "中国天气网"
     },
     {
-      "title": "广西 | 部分高寒山区有雨夹雪或冰冻天气",
-      "url": "http://news.weather.com.cn/2026/12/4899102.shtml",
+      "title": "湖北 | 迎新一轮雨雪天气 东部南部多地将现暴雪",
+      "url": "http://news.weather.com.cn/2026/12/4900556.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
-      "title": "江西 | 阴雨持续局地有大雨 湿冷感仍然较强",
-      "url": "http://news.weather.com.cn/2026/12/4899208.shtml",
+      "title": "湖南 | 降雪再次加强 湘北湘中部分地区将现大暴雪",
+      "url": "http://news.weather.com.cn/2026/12/4900708.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1342,5 +1342,6 @@
       "date": "2026-12",
       "source": "中国天气网"
     }
-  ]
+  ],
+  "news_updated_at": "2026-12-18 11:44:09"
 }
