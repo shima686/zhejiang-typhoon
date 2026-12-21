@@ -1289,12 +1289,6 @@
       "source": "中国天气网"
     },
     {
-      "title": "浙江广东等12省区部分地区最低气温偏低7℃以上",
-      "url": "http://news.weather.com.cn/2026/12/4903722.shtml",
-      "date": "2026-12",
-      "source": "中国天气网"
-    },
-    {
       "title": "北京 | 未来三天晴到多云 后天最高气温6℃",
       "url": "http://news.weather.com.cn/2026/12/4903726.shtml",
       "date": "2026-12",
@@ -1341,7 +1335,13 @@
       "url": "http://news.weather.com.cn/2026/12/4883389.shtml",
       "date": "2026-12",
       "source": "中国天气网"
+    },
+    {
+      "title": "哈萨克斯坦 | 将迎降温 局地最低温或达零下36℃",
+      "url": "http://news.weather.com.cn/2026/12/4881520.shtml",
+      "date": "2026-12",
+      "source": "中国天气网"
     }
   ],
-  "news_updated_at": "2026-12-21 11:54:03"
+  "news_updated_at": "2026-12-21 17:55:32"
 }
