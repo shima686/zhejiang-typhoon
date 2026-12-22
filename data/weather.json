@@ -1289,20 +1289,32 @@
       "source": "中国天气网"
     },
     {
-      "title": "北京 | 冬至日以晴为主 明后天云量渐增",
-      "url": "http://news.weather.com.cn/2026/12/4904925.shtml",
+      "title": "寒潮预警：中东部大部气温将下降6至8℃",
+      "url": "http://news.weather.com.cn/2026/12/4906142.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
-      "title": "山西 | 晴到多云为主 明起冷空气携大风降温来袭",
+      "title": "北京 | 今天气温回升最高6℃ 明起冷空气来袭",
+      "url": "http://news.weather.com.cn/2026/12/4906147.shtml",
+      "date": "2026-12",
+      "source": "中国天气网"
+    },
+    {
+      "title": "山西 | 晴到多云为主 今起冷空气携大风降温来袭",
       "url": "http://news.weather.com.cn/2026/12/4905441.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
-      "title": "黑龙江 | 明起寒潮来袭降雪增多 哈尔滨等地寒意升级",
+      "title": "黑龙江 | 今起寒潮来袭降雪增多 哈尔滨等地寒意升级",
       "url": "http://news.weather.com.cn/2026/12/4905262.shtml",
+      "date": "2026-12",
+      "source": "中国天气网"
+    },
+    {
+      "title": "全国降温进程图看何时降温最猛",
+      "url": "http://news.weather.com.cn/2026/12/4905857.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1310,12 +1322,6 @@
       "title": "隆冬已至 全国白昼分布地图看冬至日何处夜最长",
       "url": "http://news.weather.com.cn/2026/11/4875855.shtml",
       "date": "2026-11",
-      "source": "中国天气网"
-    },
-    {
-      "title": "年末寒潮来袭 全国降温进程图看何时降温最猛",
-      "url": "http://news.weather.com.cn/2026/12/4905857.shtml",
-      "date": "2026-12",
       "source": "中国天气网"
     },
     {
@@ -1335,13 +1341,7 @@
       "url": "http://news.weather.com.cn/2026/12/4888433.shtml",
       "date": "2026-12",
       "source": "中国天气网"
-    },
-    {
-      "title": "法国 | 官方预测2026年是法国有记录来最热一年",
-      "url": "http://news.weather.com.cn/2026/12/4883389.shtml",
-      "date": "2026-12",
-      "source": "中国天气网"
     }
   ],
-  "news_updated_at": "2026-12-22 16:54:17"
+  "news_updated_at": "2026-12-23 07:35:02"
 }
