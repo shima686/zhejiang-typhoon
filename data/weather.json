@@ -1313,6 +1313,12 @@
       "source": "中国天气网"
     },
     {
+      "title": "年末寒潮来袭 全国降温进程图看何时降温最猛",
+      "url": "http://news.weather.com.cn/2026/12/4905857.shtml",
+      "date": "2026-12",
+      "source": "中国天气网"
+    },
+    {
       "title": "全国雾凇观赏地图 带你看遍十大绝美观赏地",
       "url": "http://news.weather.com.cn/2026/12/4883916.shtml",
       "date": "2026-12",
@@ -1321,12 +1327,6 @@
     {
       "title": "冰冻线地图来了 华南多地也将体验冰冻模式",
       "url": "http://news.weather.com.cn/2026/12/4901132.shtml",
-      "date": "2026-12",
-      "source": "中国天气网"
-    },
-    {
-      "title": "全国道路安全出行天气地图看哪里需小心暗冰",
-      "url": "http://news.weather.com.cn/2026/12/4897091.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1343,5 +1343,5 @@
       "source": "中国天气网"
     }
   ],
-  "news_updated_at": "2026-12-22 11:48:50"
+  "news_updated_at": "2026-12-22 16:54:17"
 }
