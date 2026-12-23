@@ -1289,12 +1289,6 @@
       "source": "中国天气网"
     },
     {
-      "title": "寒潮预警：东北华北黄淮等地降温将超8℃",
-      "url": "http://news.weather.com.cn/2026/12/4906631.shtml",
-      "date": "2026-12",
-      "source": "中国天气网"
-    },
-    {
       "title": "北京 | 今天气温回升最高6℃ 明起冷空气来袭",
       "url": "http://news.weather.com.cn/2026/12/4906147.shtml",
       "date": "2026-12",
@@ -1341,7 +1335,13 @@
       "url": "http://news.weather.com.cn/2026/12/4888433.shtml",
       "date": "2026-12",
       "source": "中国天气网"
+    },
+    {
+      "title": "法国 | 官方预测2026年是法国有记录来最热一年",
+      "url": "http://news.weather.com.cn/2026/12/4883389.shtml",
+      "date": "2026-12",
+      "source": "中国天气网"
     }
   ],
-  "news_updated_at": "2026-12-23 14:58:08"
+  "news_updated_at": "2026-12-23 18:47:30"
 }
