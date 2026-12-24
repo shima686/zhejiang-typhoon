@@ -1295,14 +1295,14 @@
       "source": "中国天气网"
     },
     {
-      "title": "内蒙古 | 寒潮来袭 局地降温将超12℃阵风8级以上",
-      "url": "http://news.weather.com.cn/2026/12/4906551.shtml",
+      "title": "山东 | 寒潮来袭降温明显 半岛地区局部有大雪",
+      "url": "http://news.weather.com.cn/2026/12/4908080.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
-      "title": "新疆 | 风雪天气频繁 乌鲁木齐最低温将跌破零下20℃",
-      "url": "http://news.weather.com.cn/2026/12/4906811.shtml",
+      "title": "内蒙古 | 风雪降温来袭 呼和浩特将跌破零下20℃",
+      "url": "http://news.weather.com.cn/2026/12/4907896.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1342,5 +1342,6 @@
       "date": "2026-12",
       "source": "中国天气网"
     }
-  ]
+  ],
+  "news_updated_at": "2026-12-24 11:49:02"
 }
