@@ -1271,14 +1271,14 @@
   ],
   "news": [
     {
-      "title": "寒冬泡汤去！全国泡温泉地图出炉",
-      "url": "http://news.weather.com.cn/2026/12/4909165.shtml",
+      "title": "2026十大天气榜单回看不按套路出牌的一年",
+      "url": "http://news.weather.com.cn/2026/12/4912887.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
     {
-      "title": "全国入冬进程图出炉 冬季前沿逼近南岭",
-      "url": "http://news.weather.com.cn/2026/12/4899879.shtml",
+      "title": "寒冬泡汤去！全国泡温泉地图出炉",
+      "url": "http://news.weather.com.cn/2026/12/4909165.shtml",
       "date": "2026-12",
       "source": "中国天气网"
     },
@@ -1342,5 +1342,6 @@
       "date": "2026-12",
       "source": "中国天气网"
     }
-  ]
+  ],
+  "news_updated_at": "2026-12-29 21:26:12"
 }
