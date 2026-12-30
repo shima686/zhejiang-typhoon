@@ -1289,12 +1289,6 @@
       "source": "中国天气网"
     },
     {
-      "title": "寒潮：内蒙古等地部分地区降温12℃至14℃",
-      "url": "http://news.weather.com.cn/2026/12/4915132.shtml",
-      "date": "2026-12",
-      "source": "中国天气网"
-    },
-    {
       "title": "北京 | 今明天有大风降温天气 今夜部分地区有雪",
       "url": "http://news.weather.com.cn/2026/12/4914805.shtml",
       "date": "2026-12",
@@ -1341,6 +1335,13 @@
       "url": "http://news.weather.com.cn/2026/12/4913957.shtml",
       "date": "2026-12",
       "source": "中国天气网"
+    },
+    {
+      "title": "刚果（金） | 首都强降雨致至少115人死亡",
+      "url": "http://news.weather.com.cn/2026/12/4908958.shtml",
+      "date": "2026-12",
+      "source": "中国天气网"
     }
-  ]
+  ],
+  "news_updated_at": "2026-12-30 18:30:58"
 }
